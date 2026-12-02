@@ -167,14 +167,14 @@ function updateQuantity(productId, quantity) {
 async function updateNavForAuth() {
   const navSlot = document.getElementById("auth-nav-slot");
   if (!navSlot) return;
-  const { data: { user } } = await supabaseClient.auth.getUser();
-  if (user) {
-    navSlot.innerHTML = `<span>Hi, ${user.email}</span> <a href="#" onclick="logout()">Log out</a>`;
-  } else {
-    navSlot.innerHTML = `<a href="login.html">Login</a> <a href="register.html">Register</a>`;
-  }
+  const { data: { user } } = await supabaseClient.auth.getUser(); 
+if (user) {
+  navSlot.innerHTML = '<span id="user-greeting"></span> <a href="#" onclick="logout()">Log out</a>';
+  document.getElementById('user-greeting').textContent = 'Hi, ' + user.email;
+} else {
+  navSlot.innerHTML = `<a href="login.html">Login</a> <a href="register.html">Register</a>`;
 }
-
+}
 async function logout() {
   await supabaseClient.auth.signOut();
   window.location.href = "index.html";
